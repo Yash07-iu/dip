@@ -264,10 +264,11 @@ from skimage.feature import graycomatrix, graycoprops, local_binary_pattern</div
 sampled = img[::2, ::2]
 equalized = cv2.equalizeHist(img)
 
-plt.subplot(221); plt.imshow(img, cmap='gray'); plt.title('Original')
-plt.subplot(222); plt.imshow(sampled, cmap='gray'); plt.title('Sampled')
-plt.subplot(223); plt.hist(img.ravel(),256,[0,256])
-plt.subplot(224); plt.imshow(equalized, cmap='gray'); plt.title('Equalized')
+plt.figure(figsize=(10,5))
+plt.subplot(221), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(222), plt.imshow(sampled, cmap='gray'), plt.title("Sampled")
+plt.subplot(223), plt.hist(img.ravel(), 256, [0,256]), plt.title("Histogram")
+plt.subplot(224), plt.imshow(equalized, cmap='gray'), plt.title("Equalized")
 plt.show()</div>
             </div>
         </div>
@@ -291,12 +292,12 @@ plt.show()</div>
                 <div class="code-box" id="code-1">img = cv2.imread('image.jpg', 0)
 q4 = (img // 64) * 64
 q8 = (img // 32) * 32
-stretch = cv2.normalize(img, None, 0,255, cv2.NORM_MINMAX)
+stretched = cv2.normalize(img, None, 0, 255, cv2.NORM_MINMAX)
 
-plt.subplot(221); plt.imshow(img, cmap='gray')
-plt.subplot(222); plt.imshow(q4, cmap='gray')
-plt.subplot(223); plt.imshow(q8, cmap='gray')
-plt.subplot(224); plt.imshow(stretch, cmap='gray')
+plt.subplot(221), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(222), plt.imshow(q4, cmap='gray'), plt.title("4 Levels")
+plt.subplot(223), plt.imshow(q8, cmap='gray'), plt.title("8 Levels")
+plt.subplot(224), plt.imshow(stretched, cmap='gray'), plt.title("Contrast Stretch")
 plt.show()</div>
             </div>
         </div>
@@ -317,13 +318,13 @@ plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-2">img = cv2.imread('image.jpg',0)
-eq = cv2.equalizeHist(img)
-gauss = cv2.GaussianBlur(img,(5,5),0)
+                <div class="code-box" id="code-2">img = cv2.imread('image.jpg', 0)
+equalized = cv2.equalizeHist(img)
+gaussian = cv2.GaussianBlur(img, (5,5), 0)
 
-plt.subplot(131); plt.imshow(img,cmap='gray')
-plt.subplot(132); plt.imshow(eq,cmap='gray')
-plt.subplot(133); plt.imshow(gauss,cmap='gray')
+plt.subplot(131), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(132), plt.imshow(equalized, cmap='gray'), plt.title("Equalized")
+plt.subplot(133), plt.imshow(gaussian, cmap='gray'), plt.title("Gaussian")
 plt.show()</div>
             </div>
         </div>
@@ -344,13 +345,16 @@ plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-3">img = cv2.imread('image.jpg',0)
+                <div class="code-box" id="code-3">img = cv2.imread('image.jpg', 0)
 noise = random_noise(img, mode='s&amp;p')
-noise = np.array(255*noise, dtype=np.uint8)
-median = cv2.medianBlur(noise,5)
+noise = np.array(255 * noise, dtype='uint8')
 
-plt.subplot(121); plt.imshow(noise,cmap='gray')
-plt.subplot(122); plt.imshow(median,cmap='gray')
+median = cv2.medianBlur(noise, 5)
+mean = cv2.blur(noise, (5,5))
+
+plt.subplot(131), plt.imshow(noise, cmap='gray'), plt.title("Noisy")
+plt.subplot(132), plt.imshow(median, cmap='gray'), plt.title("Median")
+plt.subplot(133), plt.imshow(mean, cmap='gray'), plt.title("Mean")
 plt.show()</div>
             </div>
         </div>
@@ -371,13 +375,14 @@ plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-4">img = cv2.imread('image.jpg',0)
-mean = cv2.blur(img,(5,5))
-gauss = cv2.GaussianBlur(img,(5,5),0)
+                <div class="code-box" id="code-4">img = cv2.imread('image.jpg', 0)
 
-plt.subplot(131); plt.imshow(img,cmap='gray')
-plt.subplot(132); plt.imshow(mean,cmap='gray')
-plt.subplot(133); plt.imshow(gauss,cmap='gray')
+mean = cv2.blur(img, (5,5))
+gaussian = cv2.GaussianBlur(img, (5,5), 0)
+
+plt.subplot(131), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(132), plt.imshow(mean, cmap='gray'), plt.title("Mean")
+plt.subplot(133), plt.imshow(gaussian, cmap='gray'), plt.title("Gaussian")
 plt.show()</div>
             </div>
         </div>
@@ -398,13 +403,14 @@ plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-5">img = cv2.imread('image.jpg',0)
-lap = cv2.Laplacian(img,cv2.CV_64F)
-sob = cv2.Sobel(img,cv2.CV_64F,1,1)
+                <div class="code-box" id="code-5">img = cv2.imread('image.jpg', 0)
 
-plt.subplot(131); plt.imshow(img,cmap='gray')
-plt.subplot(132); plt.imshow(lap,cmap='gray')
-plt.subplot(133); plt.imshow(sob,cmap='gray')
+laplacian = cv2.Laplacian(img, cv2.CV_64F)
+sobel = cv2.Sobel(img, cv2.CV_64F, 1, 1, ksize=5)
+
+plt.subplot(131), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(132), plt.imshow(laplacian, cmap='gray'), plt.title("Laplacian")
+plt.subplot(133), plt.imshow(sobel, cmap='gray'), plt.title("Sobel")
 plt.show()</div>
             </div>
         </div>
@@ -425,15 +431,22 @@ plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-6">img = cv2.imread('image.jpg',0)
-gauss = cv2.GaussianBlur(img,(5,5),0)
+                <div class="code-box" id="code-6">img = cv2.imread('image.jpg', 0)
+
+gaussian = cv2.GaussianBlur(img, (5,5), 0)
+
 f = np.fft.fft2(img)
 fshift = np.fft.fftshift(f)
-img_back = np.abs(np.fft.ifft2(fshift))
+rows, cols = img.shape
+mask = np.zeros((rows, cols), np.uint8)
+mask[rows//2-30:rows//2+30, cols//2-30:cols//2+30] = 1
+fshift = fshift * mask
+img_back = np.fft.ifft2(np.fft.ifftshift(fshift))
+img_back = np.abs(img_back)
 
-plt.subplot(131); plt.imshow(img,cmap='gray')
-plt.subplot(132); plt.imshow(gauss,cmap='gray')
-plt.subplot(133); plt.imshow(img_back,cmap='gray')
+plt.subplot(131), plt.imshow(img, cmap='gray')
+plt.subplot(132), plt.imshow(gaussian, cmap='gray')
+plt.subplot(133), plt.imshow(img_back, cmap='gray')
 plt.show()</div>
             </div>
         </div>
@@ -454,13 +467,14 @@ plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-7">img = cv2.imread('image.jpg',0)
+                <div class="code-box" id="code-7">img = cv2.imread('image.jpg', 0)
+
 f = np.fft.fft2(img)
 fshift = np.fft.fftshift(f)
-mag = 20*np.log(np.abs(fshift)+1)
+magnitude = 20 * np.log(np.abs(fshift))
 
-plt.subplot(121); plt.imshow(img,cmap='gray')
-plt.subplot(122); plt.imshow(mag,cmap='gray')
+plt.subplot(121), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(122), plt.imshow(magnitude, cmap='gray'), plt.title("Magnitude Spectrum")
 plt.show()</div>
             </div>
         </div>
@@ -481,9 +495,12 @@ plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-8">img = cv2.imread('image.jpg',0)
-blur = cv2.GaussianBlur(img,(15,15),0)
-plt.imshow(blur,cmap='gray'); plt.show()</div>
+                <div class="code-box" id="code-8">img = cv2.imread('image.jpg', 0)
+blur = cv2.GaussianBlur(img, (15,15), 0)
+
+plt.subplot(121), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(122), plt.imshow(blur, cmap='gray'), plt.title("Low Pass Output")
+plt.show()</div>
             </div>
         </div>
     
@@ -503,9 +520,13 @@ plt.imshow(blur,cmap='gray'); plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-9">img = cv2.imread('image.jpg',0)
-gauss = cv2.GaussianBlur(img,(7,7),0)
-plt.imshow(gauss,cmap='gray'); plt.show()</div>
+                <div class="code-box" id="code-9">img = cv2.imread('image.jpg', 0)
+
+spatial = cv2.GaussianBlur(img, (7,7), 0)
+
+plt.subplot(121), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(122), plt.imshow(spatial, cmap='gray'), plt.title("Gaussian Filter")
+plt.show()</div>
             </div>
         </div>
     
@@ -525,10 +546,25 @@ plt.imshow(gauss,cmap='gray'); plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-10">img = cv2.imread('image.jpg',0)
-lap = cv2.Laplacian(img,cv2.CV_64F)
-sharp = img - lap
-plt.imshow(sharp,cmap='gray'); plt.show()</div>
+                <div class="code-box" id="code-10">img = cv2.imread('image.jpg', 0)
+
+laplacian = cv2.Laplacian(img, cv2.CV_64F)
+
+f = np.fft.fft2(img)
+fshift = np.fft.fftshift(f)
+
+rows, cols = img.shape
+mask = np.ones((rows, cols), np.uint8)
+mask[rows//2-30:rows//2+30, cols//2-30:cols//2+30] = 0
+
+fshift = fshift * mask
+img_back = np.fft.ifft2(np.fft.ifftshift(fshift))
+img_back = np.abs(img_back)
+
+plt.subplot(131), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(132), plt.imshow(laplacian, cmap='gray'), plt.title("Laplacian")
+plt.subplot(133), plt.imshow(img_back, cmap='gray'), plt.title("High Pass")
+plt.show()</div>
             </div>
         </div>
     
@@ -549,14 +585,16 @@ plt.imshow(sharp,cmap='gray'); plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-11">img = cv2.imread('binary.jpg',0)
-kernel = np.ones((5,5),np.uint8)
-erosion = cv2.erode(img,kernel)
-dilation = cv2.dilate(img,kernel)
+                <div class="code-box" id="code-11">img = cv2.imread('binary.jpg', 0)
 
-plt.subplot(131); plt.imshow(img,cmap='gray')
-plt.subplot(132); plt.imshow(erosion,cmap='gray')
-plt.subplot(133); plt.imshow(dilation,cmap='gray')
+kernel = np.ones((5,5), np.uint8)
+
+erosion = cv2.erode(img, kernel, iterations=1)
+dilation = cv2.dilate(img, kernel, iterations=1)
+
+plt.subplot(131), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(132), plt.imshow(erosion, cmap='gray'), plt.title("Erosion")
+plt.subplot(133), plt.imshow(dilation, cmap='gray'), plt.title("Dilation")
 plt.show()</div>
             </div>
         </div>
@@ -577,13 +615,16 @@ plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-12">kernel = np.ones((5,5),np.uint8)
-img = cv2.imread('binary.jpg',0)
-open = cv2.morphologyEx(img, cv2.MORPH_OPEN, kernel)
-close = cv2.morphologyEx(img, cv2.MORPH_CLOSE, kernel)
+                <div class="code-box" id="code-12">img = cv2.imread('binary.jpg', 0)
 
-plt.subplot(121); plt.imshow(open,cmap='gray')
-plt.subplot(122); plt.imshow(close,cmap='gray')
+kernel = np.ones((5,5), np.uint8)
+
+opening = cv2.morphologyEx(img, cv2.MORPH_OPEN, kernel)
+closing = cv2.morphologyEx(img, cv2.MORPH_CLOSE, kernel)
+
+plt.subplot(131), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(132), plt.imshow(opening, cmap='gray'), plt.title("Opening")
+plt.subplot(133), plt.imshow(closing, cmap='gray'), plt.title("Closing")
 plt.show()</div>
             </div>
         </div>
@@ -604,12 +645,16 @@ plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-13">img = cv2.imread('image.jpg',0)
-_,binary = cv2.threshold(img,127,255,cv2.THRESH_BINARY)
-kernel = np.ones((3,3),np.uint8)
+                <div class="code-box" id="code-13">img = cv2.imread('image.jpg', 0)
+
+_, binary = cv2.threshold(img, 127, 255, cv2.THRESH_BINARY)
+
+kernel = np.ones((3,3), np.uint8)
 opened = cv2.morphologyEx(binary, cv2.MORPH_OPEN, kernel)
 
-plt.imshow(opened,cmap='gray'); plt.show()</div>
+plt.subplot(121), plt.imshow(binary, cmap='gray'), plt.title("Binary")
+plt.subplot(122), plt.imshow(opened, cmap='gray'), plt.title("Opened")
+plt.show()</div>
             </div>
         </div>
     
@@ -629,9 +674,13 @@ plt.imshow(opened,cmap='gray'); plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-14">img = cv2.imread('image.jpg',0)
-_,th = cv2.threshold(img,127,255,cv2.THRESH_BINARY)
-plt.imshow(th,cmap='gray'); plt.show()</div>
+                <div class="code-box" id="code-14">img = cv2.imread('image.jpg', 0)
+
+_, thresh = cv2.threshold(img, 127, 255, cv2.THRESH_BINARY)
+
+plt.subplot(121), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(122), plt.imshow(thresh, cmap='gray'), plt.title("Segmented")
+plt.show()</div>
             </div>
         </div>
     
@@ -651,10 +700,13 @@ plt.imshow(th,cmap='gray'); plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-15">img = cv2.imread('image.jpg',0)
-_,th = cv2.threshold(img,127,255,cv2.THRESH_BINARY)
-num,labels = cv2.connectedComponents(th)
-print('Objects:', num-1)</div>
+                <div class="code-box" id="code-15">img = cv2.imread('image.jpg', 0)
+
+_, thresh = cv2.threshold(img, 127, 255, cv2.THRESH_BINARY)
+
+num_labels, labels = cv2.connectedComponents(thresh)
+
+print("Total Objects:", num_labels - 1)</div>
             </div>
         </div>
     
@@ -675,15 +727,17 @@ print('Objects:', num-1)</div>
                     </button>
                 </div>
                 <div class="code-box" id="code-16">img = cv2.imread('image.jpg')
-gray = cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
-_,th = cv2.threshold(gray,127,255,cv2.THRESH_BINARY)
-contours,_ = cv2.findContours(th,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
-for c in contours:
- x,y,w,h = cv2.boundingRect(c)
- cv2.rectangle(img,(x,y),(x+w,y+h),(0,255,0),2)
+_, thresh = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)
 
-plt.imshow(img); plt.show()</div>
+contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+
+for cnt in contours:
+    x, y, w, h = cv2.boundingRect(cnt)
+    cv2.rectangle(img, (x,y), (x+w,y+h), (0,255,0), 2)
+
+plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)); plt.show()</div>
             </div>
         </div>
     
@@ -704,13 +758,19 @@ plt.imshow(img); plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-17">img = cv2.imread('image.jpg',0)
-noise = random_noise(img,mode='s&amp;p')
-noise = np.array(255*noise,dtype=np.uint8)
-filt = cv2.medianBlur(noise,5)
-_,th = cv2.threshold(filt,127,255,cv2.THRESH_BINARY)
+                <div class="code-box" id="code-17">img = cv2.imread('image.jpg', 0)
 
-plt.imshow(th,cmap='gray'); plt.show()</div>
+noise = random_noise(img, mode='s&amp;p')
+noise = np.array(255 * noise, dtype='uint8')
+
+filtered = cv2.medianBlur(noise, 5)
+
+_, thresh = cv2.threshold(filtered, 127, 255, cv2.THRESH_BINARY)
+
+plt.subplot(131), plt.imshow(noise, cmap='gray'), plt.title("Noisy")
+plt.subplot(132), plt.imshow(filtered, cmap='gray'), plt.title("Filtered")
+plt.subplot(133), plt.imshow(thresh, cmap='gray'), plt.title("Segmented")
+plt.show()</div>
             </div>
         </div>
     
@@ -730,11 +790,16 @@ plt.imshow(th,cmap='gray'); plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-18">img = cv2.imread('image.jpg',0)
-_,th = cv2.threshold(img,127,255,cv2.THRESH_BINARY)
-kernel = np.ones((3,3),np.uint8)
-morph = cv2.morphologyEx(th,cv2.MORPH_OPEN,kernel)
-plt.imshow(morph,cmap='gray'); plt.show()</div>
+                <div class="code-box" id="code-18">img = cv2.imread('image.jpg', 0)
+
+_, thresh = cv2.threshold(img, 127, 255, cv2.THRESH_BINARY)
+
+kernel = np.ones((3,3), np.uint8)
+morph = cv2.morphologyEx(thresh, cv2.MORPH_OPEN, kernel)
+
+plt.subplot(121), plt.imshow(thresh, cmap='gray'), plt.title("Threshold")
+plt.subplot(122), plt.imshow(morph, cmap='gray'), plt.title("Morphology")
+plt.show()</div>
             </div>
         </div>
     
@@ -754,12 +819,15 @@ plt.imshow(morph,cmap='gray'); plt.show()</div>
                         Copy Code
                     </button>
                 </div>
-                <div class="code-box" id="code-19">img = cv2.imread('image.jpg',0)
-glcm = graycomatrix(img,[1],[0],256,True,True)
-contrast = graycoprops(glcm,'contrast')[0,0]
-energy = graycoprops(glcm,'energy')[0,0]
-print('Contrast:',contrast)
-print('Energy:',energy)</div>
+                <div class="code-box" id="code-19">img = cv2.imread('image.jpg', 0)
+
+glcm = graycomatrix(img, distances=[1], angles=[0], levels=256, symmetric=True, normed=True)
+
+contrast = graycoprops(glcm, 'contrast')[0, 0]
+energy = graycoprops(glcm, 'energy')[0, 0]
+
+print("Contrast:", contrast)
+print("Energy:", energy)</div>
             </div>
         </div>
     
@@ -782,6 +850,366 @@ print('Energy:',energy)</div>
                 <div class="code-box" id="code-20">img = cv2.imread('image.jpg',0)
 lbp = local_binary_pattern(img,8,1,method='uniform')
 plt.imshow(lbp,cmap='gray'); plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 1.05s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q22. Hough Transform for Line Detection</div>
+                <div class="algo-text">1. Read image.
+2. Convert to grayscale.
+3. Apply Canny edge detection.
+4. Apply Hough Line Transform.
+5. Draw detected lines.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-21', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-21">img = cv2.imread('image.jpg')
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+edges = cv2.Canny(gray, 50, 150, apertureSize=3)
+
+lines = cv2.HoughLinesP(edges, 1, np.pi/180, 100, minLineLength=100, maxLineGap=10)
+
+if lines is not None:
+    for line in lines:
+        x1, y1, x2, y2 = line[0]
+        cv2.line(img, (x1, y1), (x2, y2), (0, 0, 255), 2)
+
+plt.subplot(121), plt.imshow(cv2.cvtColor(cv2.imread('image.jpg'), cv2.COLOR_BGR2RGB)), plt.title("Original")
+plt.subplot(122), plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)), plt.title("Detected Lines")
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 1.1s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q23. Hough Transform for Circle Detection</div>
+                <div class="algo-text">1. Read image.
+2. Convert to grayscale.
+3. Apply Gaussian blur.
+4. Apply Hough Circle Transform.
+5. Draw detected circles.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-22', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-22">img = cv2.imread('image.jpg')
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+gray_blurred = cv2.GaussianBlur(gray, (5, 5), 0)
+
+circles = cv2.HoughCircles(gray_blurred, cv2.HOUGH_GRADIENT, 1, 20, param1=50, param2=30, minRadius=0, maxRadius=0)
+
+if circles is not None:
+    circles = np.uint16(np.around(circles))
+    for i in circles[0, :]:
+        cv2.circle(img, (i[0], i[1]), i[2], (0, 255, 0), 2)
+        cv2.circle(img, (i[0], i[1]), 2, (0, 0, 255), 3)
+
+plt.subplot(121), plt.imshow(cv2.cvtColor(cv2.imread('image.jpg'), cv2.COLOR_BGR2RGB)), plt.title("Original")
+plt.subplot(122), plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)), plt.title("Detected Circles")
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 1.1500000000000001s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q24. Canny Edge Detection</div>
+                <div class="algo-text">1. Read image.
+2. Convert to grayscale.
+3. Apply Canny edge detector with thresholds.
+4. Display edges.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-23', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-23">img = cv2.imread('image.jpg', 0)
+edges = cv2.Canny(img, 100, 200)
+
+plt.subplot(121), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(122), plt.imshow(edges, cmap='gray'), plt.title("Canny Edges")
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 1.2000000000000002s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q25. Image Pyramids (Gaussian and Laplacian)</div>
+                <div class="algo-text">1. Read image.
+2. Build Gaussian pyramid.
+3. Build Laplacian pyramid.
+4. Display levels.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-24', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-24">img = cv2.imread('image.jpg')
+
+gp = [img]
+for i in range(3):
+    img = cv2.pyrDown(img)
+    gp.append(img)
+
+lp = [gp[2]]
+for i in range(2, 0, -1):
+    gaussian_expanded = cv2.pyrUp(gp[i])
+    laplacian = cv2.subtract(gp[i-1], gaussian_expanded)
+    lp.append(laplacian)
+
+plt.figure(figsize=(15, 5))
+plt.subplot(131), plt.imshow(cv2.cvtColor(gp[0], cv2.COLOR_BGR2RGB)), plt.title("Gaussian Level 0")
+plt.subplot(132), plt.imshow(cv2.cvtColor(gp[1], cv2.COLOR_BGR2RGB)), plt.title("Gaussian Level 1")
+plt.subplot(133), plt.imshow(cv2.cvtColor(gp[2], cv2.COLOR_BGR2RGB)), plt.title("Gaussian Level 2")
+plt.show()
+
+plt.figure(figsize=(15, 5))
+plt.subplot(131), plt.imshow(cv2.cvtColor(lp[2], cv2.COLOR_BGR2RGB)), plt.title("Laplacian Level 0")
+plt.subplot(132), plt.imshow(cv2.cvtColor(lp[1], cv2.COLOR_BGR2RGB)), plt.title("Laplacian Level 1")
+plt.subplot(133), plt.imshow(cv2.cvtColor(lp[0], cv2.COLOR_BGR2RGB)), plt.title("Laplacian Level 2")
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 1.25s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q26. Image Blending using Pyramids</div>
+                <div class="algo-text">1. Read two images and a mask.
+2. Build Gaussian and Laplacian pyramids for images and mask.
+3. Blend corresponding levels.
+4. Reconstruct blended image.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-25', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-25">img1 = cv2.imread('image.jpg')
+img2 = cv2.imread('image.jpg')
+
+mask = np.zeros(img1.shape, dtype=img1.dtype)
+mask[:, img1.shape[1]//2:] = 255
+
+level = 5
+gp_img1 = [img1]
+gp_img2 = [img2]
+for i in range(level):
+    img1 = cv2.pyrDown(img1)
+    img2 = cv2.pyrDown(img2)
+    gp_img1.append(np.array(img1))
+    gp_img2.append(np.array(img2))
+
+lp_img1 = [gp_img1[level-1]]
+lp_img2 = [gp_img2[level-1]]
+for i in range(level-1, 0, -1):
+    laplacian_img1 = cv2.subtract(gp_img1[i-1], cv2.pyrUp(gp_img1[i]))
+    laplacian_img2 = cv2.subtract(gp_img2[i-1], cv2.pyrUp(gp_img2[i]))
+    lp_img1.append(laplacian_img1)
+    lp_img2.append(laplacian_img2)
+
+gp_mask = [mask]
+for i in range(level):
+    mask = cv2.pyrDown(mask)
+    gp_mask.append(np.array(mask))
+
+ls = []
+for la, lb, gm in zip(lp_img1, lp_img2, gp_mask):
+    gm_resized = cv2.resize(gm, (la.shape[1], la.shape[0]))
+    ls.append(cv2.add(la * (gm_resized/255), lb * (1 - (gm_resized/255))))
+
+blended = ls[0]
+for i in range(1, level):
+    blended = cv2.pyrUp(blended)
+    target_size = (ls[i].shape[1], ls[i].shape[0])
+    blended = cv2.add(cv2.resize(blended, target_size), ls[i])
+
+plt.subplot(131), plt.imshow(cv2.cvtColor(cv2.imread('image.jpg'), cv2.COLOR_BGR2RGB)), plt.title("Image 1 (Original)")
+plt.subplot(132), plt.imshow(cv2.cvtColor(cv2.imread('image.jpg'), cv2.COLOR_BGR2RGB)), plt.title("Image 2 (Original)")
+plt.subplot(133), plt.imshow(cv2.cvtColor(blended.astype(np.uint8), cv2.COLOR_BGR2RGB)), plt.title("Pyramid Blending")
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 1.3s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q27. Feature Detection (ORB)</div>
+                <div class="algo-text">1. Read image.
+2. Initialize ORB detector.
+3. Detect keypoints and compute descriptors.
+4. Draw keypoints.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-26', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-26">img = cv2.imread('image.jpg', 0)
+
+orb = cv2.ORB_create()
+
+kp, des = orb.detectAndCompute(img, None)
+
+img_kp = cv2.drawKeypoints(img, kp, None, color=(0, 255, 0), flags=0)
+
+plt.subplot(121), plt.imshow(img, cmap='gray'), plt.title("Original")
+plt.subplot(122), plt.imshow(img_kp, cmap='gray'), plt.title("ORB Keypoints")
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 1.35s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q28. Template Matching</div>
+                <div class="algo-text">1. Read source image and template image.
+2. Perform template matching using `cv2.matchTemplate`.
+3. Find best match location.
+4. Draw bounding box around matched area.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-27', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-27">img_rgb = cv2.imread('image.jpg')
+img_gray = cv2.cvtColor(img_rgb, cv2.COLOR_BGR2GRAY)
+
+template = img_gray[10:50, 10:50]
+w, h = template.shape[::-1]
+
+res = cv2.matchTemplate(img_gray, template, cv2.TM_CCOEFF_NORMED)
+min_val, max_val, min_loc, max_loc = cv2.minMaxLoc(res)
+
+top_left = max_loc
+bottom_right = (top_left[0] + w, top_left[1] + h)
+
+cv2.rectangle(img_rgb, top_left, bottom_right, (0, 255, 0), 2)
+
+plt.subplot(131), plt.imshow(cv2.cvtColor(cv2.imread('image.jpg'), cv2.COLOR_BGR2RGB)), plt.title("Original")
+plt.subplot(132), plt.imshow(template, cmap='gray'), plt.title("Template")
+plt.subplot(133), plt.imshow(cv2.cvtColor(img_rgb, cv2.COLOR_BGR2RGB)), plt.title("Detected Match")
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 1.4000000000000001s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q29. Image Segmentation using K-Means Clustering</div>
+                <div class="algo-text">1. Read color image.
+2. Reshape image to a 2D array of pixels and 3 color channels.
+3. Apply K-Means clustering to segment the image based on color.
+4. Reshape segmented image back to original dimensions.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-28', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-28">img = cv2.imread('image.jpg')
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+pixel_values = img_rgb.reshape((-1, 3))
+pixel_values = np.float32(pixel_values)
+
+k = 3
+criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 100, 0.2)
+
+_, labels, (centers) = cv2.kmeans(pixel_values, k, None, criteria, 10, cv2.KMEANS_RANDOM_CENTERS)
+
+centers = np.uint8(centers)
+
+segmented_image = centers[labels.flatten()]
+
+segmented_image = segmented_image.reshape(img_rgb.shape)
+
+plt.subplot(121), plt.imshow(img_rgb), plt.title("Original")
+plt.subplot(122), plt.imshow(segmented_image), plt.title(f"Segmented (K={k})")
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 1.4500000000000002s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q30. Watermarking</div>
+                <div class="algo-text">1. Read original image and watermark image.
+2. Resize watermark to match a portion of the original image.
+3. Overlay watermark onto the original image.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-29', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-29">img = cv2.imread('image.jpg')
+
+watermark = np.zeros((100, 300, 3), dtype=np.uint8)
+cv2.putText(watermark, 'COLAB AI', (10, 70), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 2, cv2.LINE_AA)
+
+row, col, _ = img.shape
+wm_h, wm_w, _ = watermark.shape
+
+y_offset = row - wm_h - 20
+x_offset = col - wm_w - 20
+
+if wm_h &gt; row or wm_w &gt; col:
+    scale_factor = min(row / wm_h, col / wm_w) * 0.5
+    watermark = cv2.resize(watermark, (int(wm_w * scale_factor), int(wm_h * scale_factor)))
+    wm_h, wm_w, _ = watermark.shape
+    y_offset = row - wm_h - 20
+    x_offset = col - wm_w - 20
+
+x_offset = max(0, x_offset)
+y_offset = max(0, y_offset)
+
+roi = img[y_offset:y_offset+wm_h, x_offset:x_offset+wm_w]
+
+watermark_gray = cv2.cvtColor(watermark, cv2.COLOR_BGR2GRAY)
+_, wm_mask = cv2.threshold(watermark_gray, 1, 255, cv2.THRESH_BINARY)
+wm_mask_inv = cv2.bitwise_not(wm_mask)
+
+img_bg = cv2.bitwise_and(roi, roi, mask=wm_mask_inv)
+
+wm_fg = cv2.bitwise_and(watermark, watermark, mask=wm_mask)
+
+dst = cv2.add(img_bg, wm_fg)
+img[y_offset:y_offset+wm_h, x_offset:x_offset+wm_w] = dst
+
+plt.subplot(121), plt.imshow(cv2.cvtColor(cv2.imread('image.jpg'), cv2.COLOR_BGR2RGB)), plt.title("Original")
+plt.subplot(122), plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)), plt.title("Watermarked Image")
+plt.show()</div>
             </div>
         </div>
     
