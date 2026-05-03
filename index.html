@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Image Processing Lab Codes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code&display=swap');
+        
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,0.3) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,0.3) 0, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .tree-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .q-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .q-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .q-header {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .q-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 0.5rem;
+            padding-right: 2rem;
+        }
+
+        .algo-text {
+            white-space: pre-wrap;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #cbd5e1;
+            padding-right: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .q-header::after {
+            content: '+';
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-size: 1.5rem;
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .q-card.active .q-header::after {
+            transform: rotate(45deg);
+        }
+
+        .q-content {
+            display: none;
+            margin-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1rem;
+        }
+
+        .q-card.active .q-content {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .algo-box, .code-box {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .algo-box {
+            white-space: pre-wrap;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+
+        .code-box {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #a5b4fc;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .copy-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+
+        .copy-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .global-imports {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>DIP Lab Codes</h1>
+        <div class="subtitle">Complete Collection of Questions, Algorithms, and Code</div>
+    </header>
+
+    <div class="tree-container">
+
+        <div class="global-imports">
+            <div class="section-title">
+                <span>Global Imports (Required for all codes)</span>
+                <button class="copy-btn" onclick="copyText('global-imports-code', this)">
+                    <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                    Copy
+                </button>
+            </div>
+            <div class="code-box" id="global-imports-code">import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+from skimage.util import random_noise
+from skimage.feature import graycomatrix, graycoprops, local_binary_pattern</div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.0s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q1. Sampling and Histogram Equalization</div>
+                <div class="algo-text">1. Read input image in grayscale.
+2. Reduce image resolution using sampling.
+3. Plot histogram of original image.
+4. Apply histogram equalization.
+5. Display images.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-0', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-0">img = cv2.imread('image.jpg', 0)
+sampled = img[::2, ::2]
+equalized = cv2.equalizeHist(img)
+
+plt.subplot(221); plt.imshow(img, cmap='gray'); plt.title('Original')
+plt.subplot(222); plt.imshow(sampled, cmap='gray'); plt.title('Sampled')
+plt.subplot(223); plt.hist(img.ravel(),256,[0,256])
+plt.subplot(224); plt.imshow(equalized, cmap='gray'); plt.title('Equalized')
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.05s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q2. Quantization and Contrast Stretching</div>
+                <div class="algo-text">1. Read grayscale image.
+2. Quantize to 4 &amp; 8 levels.
+3. Apply contrast stretching.
+4. Display results.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-1', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-1">img = cv2.imread('image.jpg', 0)
+q4 = (img // 64) * 64
+q8 = (img // 32) * 32
+stretch = cv2.normalize(img, None, 0,255, cv2.NORM_MINMAX)
+
+plt.subplot(221); plt.imshow(img, cmap='gray')
+plt.subplot(222); plt.imshow(q4, cmap='gray')
+plt.subplot(223); plt.imshow(q8, cmap='gray')
+plt.subplot(224); plt.imshow(stretch, cmap='gray')
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.1s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q3. Histogram Enhancement and Gaussian Filter</div>
+                <div class="algo-text">1. Read image.
+2. Apply histogram equalization.
+3. Apply Gaussian filter.
+4. Compare outputs.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-2', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-2">img = cv2.imread('image.jpg',0)
+eq = cv2.equalizeHist(img)
+gauss = cv2.GaussianBlur(img,(5,5),0)
+
+plt.subplot(131); plt.imshow(img,cmap='gray')
+plt.subplot(132); plt.imshow(eq,cmap='gray')
+plt.subplot(133); plt.imshow(gauss,cmap='gray')
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.15000000000000002s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q4. Noise Removal using Median Filter</div>
+                <div class="algo-text">1. Read image.
+2. Add salt &amp; pepper noise.
+3. Apply median filter.
+4. Compare results.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-3', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-3">img = cv2.imread('image.jpg',0)
+noise = random_noise(img, mode='s&amp;p')
+noise = np.array(255*noise, dtype=np.uint8)
+median = cv2.medianBlur(noise,5)
+
+plt.subplot(121); plt.imshow(noise,cmap='gray')
+plt.subplot(122); plt.imshow(median,cmap='gray')
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.2s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q5. Mean Filter vs Gaussian Filter</div>
+                <div class="algo-text">1. Read image.
+2. Apply mean filter.
+3. Apply Gaussian filter.
+4. Compare outputs.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-4', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-4">img = cv2.imread('image.jpg',0)
+mean = cv2.blur(img,(5,5))
+gauss = cv2.GaussianBlur(img,(5,5),0)
+
+plt.subplot(131); plt.imshow(img,cmap='gray')
+plt.subplot(132); plt.imshow(mean,cmap='gray')
+plt.subplot(133); plt.imshow(gauss,cmap='gray')
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.25s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q6. Laplacian and Sobel Edge Detection</div>
+                <div class="algo-text">1. Read image.
+2. Apply Laplacian filter.
+3. Apply Sobel operator.
+4. Compare edge detection.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-5', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-5">img = cv2.imread('image.jpg',0)
+lap = cv2.Laplacian(img,cv2.CV_64F)
+sob = cv2.Sobel(img,cv2.CV_64F,1,1)
+
+plt.subplot(131); plt.imshow(img,cmap='gray')
+plt.subplot(132); plt.imshow(lap,cmap='gray')
+plt.subplot(133); plt.imshow(sob,cmap='gray')
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.30000000000000004s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q7. Spatial vs Frequency Domain Smoothing</div>
+                <div class="algo-text">1. Read image.
+2. Apply Gaussian filter in spatial domain.
+3. Apply Low Pass Filter in frequency domain.
+4. Compare outputs.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-6', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-6">img = cv2.imread('image.jpg',0)
+gauss = cv2.GaussianBlur(img,(5,5),0)
+f = np.fft.fft2(img)
+fshift = np.fft.fftshift(f)
+img_back = np.abs(np.fft.ifft2(fshift))
+
+plt.subplot(131); plt.imshow(img,cmap='gray')
+plt.subplot(132); plt.imshow(gauss,cmap='gray')
+plt.subplot(133); plt.imshow(img_back,cmap='gray')
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.35000000000000003s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q8. FFT and Magnitude Spectrum</div>
+                <div class="algo-text">1. Read grayscale image.
+2. Apply FFT.
+3. Shift zero frequency to center.
+4. Display magnitude spectrum.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-7', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-7">img = cv2.imread('image.jpg',0)
+f = np.fft.fft2(img)
+fshift = np.fft.fftshift(f)
+mag = 20*np.log(np.abs(fshift)+1)
+
+plt.subplot(121); plt.imshow(img,cmap='gray')
+plt.subplot(122); plt.imshow(mag,cmap='gray')
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.4s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q9. Ideal Low Pass Filter</div>
+                <div class="algo-text">1. Read image.
+2. Apply Ideal Low Pass Filter.
+3. Apply Butterworth Low Pass Filter.
+4. Compare smoothing.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-8', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-8">img = cv2.imread('image.jpg',0)
+blur = cv2.GaussianBlur(img,(15,15),0)
+plt.imshow(blur,cmap='gray'); plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.45s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q10. Gaussian LPF</div>
+                <div class="algo-text">1. Read image.
+2. Apply Gaussian LPF.
+3. Apply spatial Gaussian filter.
+4. Compare outputs.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-9', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-9">img = cv2.imread('image.jpg',0)
+gauss = cv2.GaussianBlur(img,(7,7),0)
+plt.imshow(gauss,cmap='gray'); plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.5s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q11. Image Sharpening</div>
+                <div class="algo-text">1. Read grayscale image.
+2. Apply High Pass Filter to enhance edges.
+3. Apply Laplacian filter for sharpening.
+4. Compare both outputs.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-10', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-10">img = cv2.imread('image.jpg',0)
+lap = cv2.Laplacian(img,cv2.CV_64F)
+sharp = img - lap
+plt.imshow(sharp,cmap='gray'); plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.55s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q12. Morphological Operations</div>
+                <div class="algo-text">1. Read binary image.
+2. Create structuring element.
+3. Apply erosion.
+4. Apply dilation.
+5. Compare outputs.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-11', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-11">img = cv2.imread('binary.jpg',0)
+kernel = np.ones((5,5),np.uint8)
+erosion = cv2.erode(img,kernel)
+dilation = cv2.dilate(img,kernel)
+
+plt.subplot(131); plt.imshow(img,cmap='gray')
+plt.subplot(132); plt.imshow(erosion,cmap='gray')
+plt.subplot(133); plt.imshow(dilation,cmap='gray')
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.6000000000000001s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q13. Opening and Closing</div>
+                <div class="algo-text">1. Read binary image.
+2. Apply opening (erosion + dilation).
+3. Apply closing (dilation + erosion).
+4. Compare results.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-12', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-12">kernel = np.ones((5,5),np.uint8)
+img = cv2.imread('binary.jpg',0)
+open = cv2.morphologyEx(img, cv2.MORPH_OPEN, kernel)
+close = cv2.morphologyEx(img, cv2.MORPH_CLOSE, kernel)
+
+plt.subplot(121); plt.imshow(open,cmap='gray')
+plt.subplot(122); plt.imshow(close,cmap='gray')
+plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.65s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q14. Morphology for Preprocessing</div>
+                <div class="algo-text">1. Read image.
+2. Convert to binary.
+3. Apply opening operation.
+4. Display preprocessed output.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-13', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-13">img = cv2.imread('image.jpg',0)
+_,binary = cv2.threshold(img,127,255,cv2.THRESH_BINARY)
+kernel = np.ones((3,3),np.uint8)
+opened = cv2.morphologyEx(binary, cv2.MORPH_OPEN, kernel)
+
+plt.imshow(opened,cmap='gray'); plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.7000000000000001s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q15. Segmentation using Thresholding</div>
+                <div class="algo-text">1. Read grayscale image.
+2. Apply thresholding.
+3. Display segmented image.
+4. Analyze output.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-14', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-14">img = cv2.imread('image.jpg',0)
+_,th = cv2.threshold(img,127,255,cv2.THRESH_BINARY)
+plt.imshow(th,cmap='gray'); plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.75s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q16. Connected Components</div>
+                <div class="algo-text">1. Read image.
+2. Apply thresholding.
+3. Use connected component labeling.
+4. Count total objects.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-15', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-15">img = cv2.imread('image.jpg',0)
+_,th = cv2.threshold(img,127,255,cv2.THRESH_BINARY)
+num,labels = cv2.connectedComponents(th)
+print('Objects:', num-1)</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.8s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q17. Bounding Boxes</div>
+                <div class="algo-text">1. Read image.
+2. Detect connected components.
+3. Find contours.
+4. Draw bounding boxes around objects.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-16', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-16">img = cv2.imread('image.jpg')
+gray = cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+_,th = cv2.threshold(gray,127,255,cv2.THRESH_BINARY)
+contours,_ = cv2.findContours(th,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+
+for c in contours:
+ x,y,w,h = cv2.boundingRect(c)
+ cv2.rectangle(img,(x,y),(x+w,y+h),(0,255,0),2)
+
+plt.imshow(img); plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.8500000000000001s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q18. Effect of Noise on Segmentation</div>
+                <div class="algo-text">1. Read image.
+2. Add noise.
+3. Perform segmentation.
+4. Apply filtering.
+5. Re-segment and compare.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-17', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-17">img = cv2.imread('image.jpg',0)
+noise = random_noise(img,mode='s&amp;p')
+noise = np.array(255*noise,dtype=np.uint8)
+filt = cv2.medianBlur(noise,5)
+_,th = cv2.threshold(filt,127,255,cv2.THRESH_BINARY)
+
+plt.imshow(th,cmap='gray'); plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.9s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q19. Morphology + Segmentation</div>
+                <div class="algo-text">1. Read image.
+2. Apply thresholding.
+3. Apply morphological operations.
+4. Compare segmentation accuracy.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-18', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-18">img = cv2.imread('image.jpg',0)
+_,th = cv2.threshold(img,127,255,cv2.THRESH_BINARY)
+kernel = np.ones((3,3),np.uint8)
+morph = cv2.morphologyEx(th,cv2.MORPH_OPEN,kernel)
+plt.imshow(morph,cmap='gray'); plt.show()</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 0.9500000000000001s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q20. Texture Feature Extraction using GLCM</div>
+                <div class="algo-text">1. Read grayscale image.
+2. Compute GLCM matrix.
+3. Extract texture features like contrast and energy.
+4. Display results.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-19', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-19">img = cv2.imread('image.jpg',0)
+glcm = graycomatrix(img,[1],[0],256,True,True)
+contrast = graycoprops(glcm,'contrast')[0,0]
+energy = graycoprops(glcm,'energy')[0,0]
+print('Contrast:',contrast)
+print('Energy:',energy)</div>
+            </div>
+        </div>
+    
+        <div class="q-card" style="animation-delay: 1.0s">
+            <div class="q-header" onclick="this.parentElement.classList.toggle('active')">
+                <div class="q-title">Q21. Local Binary Pattern (LBP)</div>
+                <div class="algo-text">1. Read grayscale image.
+2. Apply Local Binary Pattern (LBP).
+3. Display texture image.
+4. Analyze texture patterns.</div>
+            </div>
+            <div class="q-content">
+                <div class="section-title">
+                    <span>Code</span>
+                    <button class="copy-btn" onclick="copyText('code-20', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <div class="code-box" id="code-20">img = cv2.imread('image.jpg',0)
+lbp = local_binary_pattern(img,8,1,method='uniform')
+plt.imshow(lbp,cmap='gray'); plt.show()</div>
+            </div>
+        </div>
+    
+    </div>
+
+    <script>
+        function copyText(elementId, btnElement) {
+            const textToCopy = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalHTML = btnElement.innerHTML;
+                btnElement.innerHTML = `<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Copied!`;
+                btnElement.style.background = "#10b981"; // success green
+                setTimeout(() => {
+                    btnElement.innerHTML = originalHTML;
+                    btnElement.style.background = "";
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                btnElement.innerText = "Failed";
+                btnElement.style.background = "#ef4444"; // error red
+            });
+        }
+    </script>
+</body>
+</html>
